@@ -24,7 +24,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* 主体 */
 .main{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.cal{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.cal button{white-space:nowrap;flex:0 0 auto}}
 /* 手机：一次只看一块，用顶部切换 */
 .mtab{display:none}
 @media(max-width:900px){.mtab{display:flex;gap:6px;position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;margin-bottom:6px}
@@ -59,6 +58,26 @@ h2{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;alig
 .badge.p{background:#2468b8}.badge.m{background:#c8432f}.badge.z{background:#6b7785}
 .mob{display:none;font-size:12px;color:var(--mut);margin-top:4px}@media(max-width:900px){.mob{display:block}}
 .key{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 0;font-size:12.5px;color:var(--mut)}.key i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:2px;vertical-align:-1px}
+/* 手机传导链：竖向流程，带箭头、上下游和相关信息 */
+.mchain{display:none}
+@media(max-width:900px){.board,.key{display:none}.mchain{display:block}}
+.mcard{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gray);border-radius:6px;padding:10px 12px}
+.mcard.平稳{border-left-color:var(--blue)}.mcard.中性{border-left-color:var(--gray)}.mcard.承压{border-left-color:var(--amb)}.mcard.警戒{border-left-color:var(--red)}
+.mcard.sd{margin-left:22px;border-style:dashed;border-left-style:solid}
+.mcard .mh{width:100%;display:block}.mcard .r1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mcard .ti{font-size:12.5px;color:var(--mut)}.mcard .sh{font-weight:700;font-size:15.5px;line-height:1.4;margin:3px 0}
+.mcard .dl{font-size:12px;color:var(--mut)}.mcard .dl.up{color:var(--red)}.mcard .dl.dn{color:var(--blue)}
+.stag{font-size:11.5px;background:var(--graybg);color:var(--mut);border-radius:3px;padding:0 6px;margin-right:6px}
+.mrel{margin-top:6px;font-size:13px}.mrel button{display:block;width:100%;color:var(--blue);padding:3px 0;line-height:1.45}
+.mrel .lb{font-size:12px;color:var(--mut)}
+.mnews{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}.mnews>.lb{font-size:12px;color:var(--mut)}
+.mnews button{display:block;width:100%;padding:5px 0;font-size:13.5px;line-height:1.45;border-top:1px solid var(--graybg)}
+.mnews summary{font-size:12.5px;color:var(--blue);padding:4px 0;cursor:pointer}
+.mcon{padding:6px 0 6px 18px;font-size:13px;color:var(--mut);border-left:2px solid var(--line);margin-left:14px}
+.mcon b{color:var(--fg);font-size:16px;margin-right:4px}
+.mgap{height:10px}
+.flash{animation:fl 1.8s}@keyframes fl{0%,55%{box-shadow:0 0 0 3px var(--hl)}100%{box-shadow:none}}
+[data-jump]{cursor:pointer}
 /* 侧栏 */
 #d{position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);background:var(--card);border-left:1px solid var(--line);padding:16px 18px 40px;overflow:auto;z-index:5;box-shadow:-8px 0 24px rgba(0,0,0,.08)}
 @media(max-width:700px){#d{top:auto;left:0;width:auto;max-height:70vh;border-left:0;border-top:2px solid var(--fg)}}
@@ -81,10 +100,10 @@ $('app').innerHTML=`<div class="top"><div><div class="mut">AI 产业链传导台
 <div class="links"><button data-p="why">为什么这样判断</button><button data-p="flip">什么会改判</button><button data-p="pred">预测与复盘</button></div></div>
 <div><div class="mut" style="margin-bottom:4px">出清走到第 ${cur} / ${t.steps.length} 步</div><div class="lad">${t.steps.map((x,i)=>`<div class="${x.status==='已发生'?'done':x.status==='进行中'?'now':''}" title="${E(x.status)}">${i+1}. ${E(x.t)}</div>`).join('')}</div>
 <div class="cal">${s.calendar.map((c,i)=>`<button data-c="${i}">${md(c.date)} ${E(c.event)}</button>`).join('')}</div></div></div>
-<div class="mtab" id="mtab"><button data-v="feed" aria-pressed="true">重要信息</button><button data-v="chain" aria-pressed="false">传导链</button></div><div class="main"><section class="feed" id="feed"></section><section id="chainsec"><h2>传导链<span class="mut">点环节看依据，悬停信息看它影响哪里</span></h2><div class="board" id="board"><svg id="sv"></svg><div class="grid" id="grid"></div></div>
+<div class="mtab" id="mtab"><button data-v="feed" aria-pressed="true">重要信息</button><button data-v="chain" aria-pressed="false">传导链</button></div><div class="main"><section class="feed" id="feed"></section><section id="chainsec"><h2>传导链<span class="mut">点环节看依据；点信息下方的环节标签可跳到这里</span></h2><div class="board" id="board"><svg id="sv"></svg><div class="grid" id="grid"></div></div><div class="mchain" id="mchain"></div>
 <div class="key"><span><i style="background:var(--blue)"></i>平稳</span><span><i style="background:var(--gray)"></i>中性</span><span><i style="background:var(--amb)"></i>承压</span><span><i style="background:var(--red)"></i>警戒</span><span>左侧色条表示状态；虚线是反馈回路</span></div></section></div>`;
 // 信息流
-function newsCard(x){const im=x.impacts.map(i=>`<span class="ch ${dir(i.dir)[0]}">${dir(i.dir)[1]} ${E(nameOf(i.node))}</span>`).join('');
+function newsCard(x){const im=x.impacts.map(i=>`<span class="ch ${dir(i.dir)[0]}" data-jump="${E(i.node)}" title="跳到传导链">${dir(i.dir)[1]} ${E(nameOf(i.node))} ›</span>`).join('');
  return `<article class="nw" id="nw-${E(x.id)}" data-n="${E(x.id)}"><button class="hd" aria-expanded="false"><span class="mut">${md(x.date)}　${x.is_new?'<span class="tag new">新</span>':''}<span class="tag imp">${'●'.repeat(x.importance)}</span>来源${E(x.grade)}级</span><span class="t">${E(x.title)}</span><span class="mut" style="font-size:13px">${E(x.summary)}</span><span class="chips">${im}</span></button>
  <div class="bd" hidden><div class="jd"><b>我的判断：</b>${E(x.judgement)}</div><div>${E(x.detail)}</div>
  ${x.impacts.map(i=>`<div><b>${dir(i.dir)[1]} ${E(nameOf(i.node))}：</b>${E(i.why)}</div>`).join('')}
@@ -120,7 +139,7 @@ function mark(x){document.querySelectorAll('.nd').forEach(n=>{n.classList.remove
  const hit={};x.impacts.forEach(i=>hit[i.node]=i.dir);document.querySelectorAll('.nd').forEach(n=>{const id=n.dataset.id;if(id in hit){n.classList.add('hl');n.insertAdjacentHTML('beforeend',`<span class="badge ${dir(hit[id])[0]}">${dir(hit[id])[1]}</span>`)}else n.classList.add('dim')})}
 let pinned=null;const NEWS={};s.news.forEach(x=>NEWS[x.id]=x);
 document.addEventListener('mouseover',e=>{const a=e.target.closest('.nw');if(!pinned)mark(a?NEWS[a.dataset.n]:null)});
-$('feed').addEventListener('click',e=>{const h=e.target.closest('.nw .hd');if(!h)return;const a=h.parentElement,bd=a.querySelector('.bd'),open=bd.hidden;
+$('feed').addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){e.stopPropagation();return jumpTo(j.dataset.jump)}const h=e.target.closest('.nw .hd');if(!h)return;const a=h.parentElement,bd=a.querySelector('.bd'),open=bd.hidden;
  document.querySelectorAll('.nw').forEach(n=>{n.classList.remove('on');n.querySelector('.bd').hidden=true;n.querySelector('.hd').setAttribute('aria-expanded','false')});
  if(open){bd.hidden=false;a.classList.add('on');h.setAttribute('aria-expanded','true');pinned=a.dataset.n;mark(NEWS[pinned])}else{pinned=null;mark(null)}});
 // 侧栏
@@ -143,6 +162,35 @@ document.querySelector('.top').addEventListener('click',e=>{const b=e.target.clo
  if(b.dataset.p==='flip')drawer(`<h3>出现这些就改判为「去产能式」</h3>${t.flip.map(x=>`<p>· ${E(x)}</p>`).join('')}<p class="mut">去杠杆式：资产换主人，需求还在，痛在股价和母公司债。去产能式：砍开支等需求追上，像2001年电信，痛在整条链的盈利。</p>`);
  if(b.dataset.p==='pred')drawer(`<h3>可检验的预测</h3>${s.predictions.map(p=>`<p>${E(p.text)}<br><span class="mut">${E(p.due)}，${E(p.status)}${p.result?'：'+E(p.result):''}</span></p>`).join('')}${s.review?'<h4>本轮复盘</h4>'+[].concat(s.review).map(x=>`<p>${E(x)}</p>`).join(''):''}<h4>历次更新</h4>${D.hist.slice(-12).reverse().map(h=>`<p class="mut">${E(h.t.slice(5,16).replace('T',' '))}　第${h.step}步　${E(h.note)}</p>`).join('')}`)});
 document.getElementById('mtab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.body.classList.toggle('v-chain',b.dataset.v==='chain');document.querySelectorAll('#mtab button').forEach(x=>x.setAttribute('aria-pressed',x===b));scrollTo({top:document.getElementById('mtab').offsetTop-4})});
+// 手机传导链
+const isMob=()=>matchMedia('(max-width:900px)').matches;
+const SIDE=id=>POS[id][1]!==1;
+const mainIds=s.nodes.filter(n=>!SIDE(n.id)).sort((a,b)=>POS[a.id][0]-POS[b.id][0]).map(n=>n.id);
+const sideIds=s.nodes.filter(n=>SIDE(n.id)).map(n=>n.id),placed=new Set(),slot={};
+mainIds.forEach(m=>slot[m]={before:[],after:[]});
+sideIds.forEach(x=>{const into=mainIds.find(m=>s.edges.some(e=>e.from===x&&e.to===m));if(into){slot[into].before.push(x);placed.add(x)}});
+sideIds.forEach(x=>{if(placed.has(x))return;const from=mainIds.find(m=>s.edges.some(e=>e.from===m&&e.to===x));(slot[from||mainIds[mainIds.length-1]]).after.push(x);placed.add(x)});
+const order=[];mainIds.forEach(m=>{order.push(...slot[m].before,m,...slot[m].after)});
+const pos=id=>order.indexOf(id);
+function mcard(id){const n=NODE[id],sd=SIDE(id),k=mainIds.indexOf(id),prevM=sd?null:mainIds[k-1],nextM=sd?null:mainIds[k+1];
+ const ins=s.edges.filter(e=>e.to===id&&e.from!==prevM),outs=s.edges.filter(e=>e.from===id&&e.to!==nextM);
+ const rel=s.news.map(x=>({x,i:x.impacts.find(i=>i.node===id)})).filter(o=>o.i).sort((a,b)=>b.x.importance-a.x.importance||String(b.x.date).localeCompare(String(a.x.date)));
+ const rb=o=>`<button data-go2="${E(o.x.id)}"><span class="ch ${dir(o.i.dir)[0]}">${dir(o.i.dir)[1]}</span> ${E(o.x.title)}<div class="mut">${E(o.i.why)}</div></button>`;
+ const dl=n.prev_status&&n.prev_status!==n.status?`<span class="dl ${n.delta>0?'up':'dn'}">较上轮 ${E(n.prev_status)}→${E(n.status)}</span>`:n.prev_status?'<span class="dl">较上轮不变</span>':'';
+ const arrow=e=>pos(e.to)<pos(id)&&!SIDE(e.to)&&!sd?'↺ 反馈到':sd?'↘ 影响':'→ 跳到';
+ return `<div class="mcard ${E(n.status)}${sd?' sd':''}" id="m-${E(id)}"><button class="mh" data-node="${E(id)}"><div class="r1"><span class="ti">${sd?'<span class="stag">支线</span>':''}${E(n.title)}</span><span class="st ${E(n.status)}">${E(n.status)}</span></div><div class="sh">${E(n.short)}</div><div class="r1"><span class="mut">点开看依据</span>${dl}</div></button>
+ ${n.companies?`<div class="chips">${n.companies.map(c=>`<span class="ch ${dir(c.dir)[0]}" title="${E(c.why)}">${dir(c.dir)[1]} ${E(c.name)}</span>`).join('')}</div>`:''}
+ ${ins.length?`<div class="mrel"><div class="lb">来自</div>${ins.map(e=>`<button data-jump="${E(e.from)}">← ${E(nameOf(e.from))}：${E(e.label)}</button>`).join('')}</div>`:''}
+ ${outs.length?`<div class="mrel"><div class="lb">影响</div>${outs.map(e=>`<button data-jump="${E(e.to)}">${arrow(e)} ${E(nameOf(e.to))}：${E(e.label)}</button>`).join('')}</div>`:''}
+ ${rel.length?`<div class="mnews"><div class="lb">影响这一环的信息（${rel.length}）</div>${rel.slice(0,3).map(rb).join('')}${rel.length>3?`<details><summary>还有 ${rel.length-3} 条</summary>${rel.slice(3).map(rb).join('')}</details>`:''}</div>`:''}</div>`}
+let mh='';order.forEach((id,k)=>{if(k){const prev=mainIds[mainIds.indexOf(id)-1];const e=!SIDE(id)&&prev?s.edges.find(e=>e.from===prev&&e.to===id):null;
+ mh+=e?`<div class="mcon"><b>↓</b>${E(e.label)}${order[k-1]!==prev?`<span class="mut">（接 ${E(nameOf(prev))}）</span>`:''}</div>`:'<div class="mgap"></div>'}mh+=mcard(id)});
+$('mchain').innerHTML=`<p class="mut" style="margin:0 0 8px">从上往下读：实线箭头是主线传导，虚线框是支线。点“来自 / 影响”跳到对应环节，点信息看详情。</p>`+mh;
+function setView(v){document.body.classList.toggle('v-chain',v==='chain');document.querySelectorAll('#mtab button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v))}
+function flash(el){if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+function jumpTo(id){shut();if(isMob()){setView('chain');flash($('m-'+id))}else flash($('nd-'+id))}
+function openNews(nid){shut();setView('feed');const a=$('nw-'+nid);if(!a)return;a.closest('details')&&(a.closest('details').open=true);if(a.querySelector('.bd').hidden)a.querySelector('.hd').click();flash(a)}
+$('mchain').addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j)return jumpTo(j.dataset.jump);const g=e.target.closest('[data-go2]');if(g)return openNews(g.dataset.go2);const n=e.target.closest('[data-node]');if(n)nodeDrawer(n.dataset.node)});
 wires();addEventListener('resize',wires);document.fonts&&document.fonts.ready.then(wires);
 document.querySelector('.old')?.addEventListener('toggle',wires);
 </script></body></html>
