@@ -109,7 +109,7 @@ const md=d=>String(d).slice(5,10).replace('-','/');
 const mtab=ms=>ms&&ms.length?`<table class="mt">${ms.map(m=>`<tr><td>${E(m.name)}</td><td><b>${E(m.value)}</b>${m.note?`<div class="mut">${E(m.note)}</div>`:''}</td><td class="mut">${md(m.date)}${m.url?` <a href="${E(m.url)}" target="_blank" rel="noopener">来源</a>`:''}</td></tr>`).join('')}</table>`:'';
 // 顶部
 const t=s.thesis,v=s.env;
-$('app').innerHTML=`<div class="top"><div style="grid-column:1/-1"><div class="mut">AI 产业链跟踪 · ${E(s.as_of.replace('T',' ').replace('+08:00',' 北京时间'))}</div>
+$('app').innerHTML=`<div class="top"><div style="grid-column:1/-1"><div class="mut"><b style="color:var(--fg)">AI 产业链跟踪</b> · 极致思考，更近真相　<span style="white-space:nowrap">更新于 ${E(s.as_of.replace('T',' ').replace('+08:00',' 北京时间'))}</span></div>
 <div class="th">${E(t.text)}</div>
 <div class="links"><button data-p="why">这样想的依据</button><button data-p="flip">什么会改判</button><button data-p="pred">预测与复盘</button></div></div>
 <div class="cal" id="cal"></div></div>
