@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 产业链传导台</title>
+<title>AI 产业链跟踪</title>
 <style>
 /* 布局：顶部总判断和日程；左侧重要信息（落到公司），右侧板块研判 */
 :root{--bg:#f3f5f7;--card:#fff;--fg:#17212b;--mut:#5d6a77;--line:#cfd7df;--red:#c8432f;--amb:#a86a10;--blue:#2468b8;--gray:#6b7785;--redbg:#fbe9e5;--ambbg:#fbf0dc;--bluebg:#e4eefa;--graybg:#eceff2;--hl:#ffe27a}
@@ -109,13 +109,13 @@ const md=d=>String(d).slice(5,10).replace('-','/');
 const mtab=ms=>ms&&ms.length?`<table class="mt">${ms.map(m=>`<tr><td>${E(m.name)}</td><td><b>${E(m.value)}</b>${m.note?`<div class="mut">${E(m.note)}</div>`:''}</td><td class="mut">${md(m.date)}${m.url?` <a href="${E(m.url)}" target="_blank" rel="noopener">来源</a>`:''}</td></tr>`).join('')}</table>`:'';
 // 顶部
 const t=s.thesis,v=s.env;
-$('app').innerHTML=`<div class="top"><div style="grid-column:1/-1"><div class="mut">AI 产业链传导台 · ${E(s.as_of.replace('T',' ').replace('+08:00',' 北京时间'))}</div>
+$('app').innerHTML=`<div class="top"><div style="grid-column:1/-1"><div class="mut">AI 产业链跟踪 · ${E(s.as_of.replace('T',' ').replace('+08:00',' 北京时间'))}</div>
 <div class="th">${E(t.text)}</div>
 <div class="links"><button data-p="why">这样想的依据</button><button data-p="flip">什么会改判</button><button data-p="pred">预测与复盘</button></div></div>
 <div class="cal" id="cal"></div></div>
 <div class="mtab" id="mtab"><button data-v="feed" aria-pressed="true">重要信息</button><button data-v="sec" aria-pressed="false">板块研判</button></div>
 <div class="main"><section class="feed" id="feed"></section><section id="secs"></section></div>
-<footer class="foot"><div><b>风险提示：</b>本页是基于公开信息的AI产业链研究和个人思考，可能对，也可能错，不代表任何机构观点，不构成投资建议或收益承诺，不针对任何个人的具体情况。信息可能有滞后或错误。市场有风险，投资需谨慎。</div><div class="me">耿朝阳 · 证券从业 · 长期跟踪AI产业链 · 欢迎交流 13601356534</div></footer>`;
+<footer class="foot"><div><b>风险提示：</b>本页内容基于公开信息整理，以页面更新时间为准，可能存在滞后；仅为个人研究与思考，不代表任何机构观点，不构成投资建议。市场有风险，投资需谨慎。</div><div class="me">耿朝阳 · 证券从业 · 长期跟踪AI产业链 · 欢迎交流 13601356534</div></footer>`;
 // 日程日历：只显示有事件的周；日期未公布的事件不放进格子，单列“日期未定”
 const CAL=(()=>{const today=s.as_of.slice(0,10),WD='一二三四五六日',CLR={平稳:'var(--blue)',中性:'var(--gray)',承压:'var(--amb)',警戒:'var(--red)',向好:'var(--blue)',转弱:'var(--amb)',待研究:'var(--gray)'},RANK=['平稳','向好','中性','待研究','承压','转弱','警戒'];
  const stOf=c=>c.sector==='env'?v.status:SEC[c.sector]?SEC[c.sector].fund:'中性';
