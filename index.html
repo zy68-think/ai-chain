@@ -184,6 +184,15 @@ h2{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;alig
 .ind{font-size:13px}.ind ul{margin:4px 0 0;padding-left:18px;display:grid;gap:3px}
 .mrs{display:grid}.mr{display:grid;grid-template-columns:5.2em minmax(0,1fr) minmax(0,1fr);gap:8px;padding:4px 0;border-top:1px solid var(--graybg);font-size:13px;line-height:1.45;align-items:baseline}.mr b{font-size:12.5px}.mr .mm{color:var(--mut)}.mr .src{text-decoration:none;font-size:11px}
 @media(max-width:600px){.mr{grid-template-columns:5.2em minmax(0,1fr)}.mr .mm{grid-column:2}}
+/* 顶部三层浅色区块 */
+:root{--b1:#fff6e3;--b2:#ecf3fb;--b3:#f2f0f8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#2a2416;--b2:#172231;--b3:#221f2e}}
+:root[data-theme="dark"]{--b1:#2a2416;--b2:#172231;--b3:#221f2e}
+.band{grid-column:1/-1;border-radius:12px;padding:10px 12px 12px;margin:6px 0 10px;display:grid;gap:10px}
+.band.b1{background:var(--b1)}.band.b2{background:var(--b2)}.band.b3{background:var(--b3)}
+.band .bl{font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.5px}
+.band>.td,.band>.core{margin:0}.band .links{margin-top:-2px}
+@media(max-width:600px){.band{padding:8px 8px 10px;border-radius:10px}}
 /* 侧栏 */
 #d{position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);background:var(--card);border-left:1px solid var(--line);padding:16px 18px 40px;overflow:auto;z-index:5;box-shadow:-8px 0 24px rgba(0,0,0,.08)}
 @media(max-width:700px){#d{top:auto;left:0;width:auto;max-height:70vh;border-left:0;border-top:2px solid var(--fg)}}
@@ -203,21 +212,21 @@ const mtab=ms=>ms&&ms.length?`<details class="dsrc"><summary>数据和来源（$
 // 顶部
 const t=s.thesis,v=s.env;
 $('app').innerHTML=`<div class="top"><div style="grid-column:1/-1"><div class="mut"><b style="color:var(--fg)">AI 产业链跟踪</b> · 极致思考，更近真相　<span style="white-space:nowrap">更新于 ${E(s.as_of.replace('T',' ').replace('+08:00',' 北京时间'))}</span></div>
-${s.today?(()=>{const d=s.today;return `<div class="td"><div class="tdh"><b>今日盘面</b><span class="mut">${E(d.slot)}</span></div>
+<div class="band b1"><div class="bl">① 今天：市场在发生什么</div>${s.today?(()=>{const d=s.today;return `<div class="td"><div class="tdh"><b>今日盘面</b><span class="mut">${E(d.slot)}</span></div>
 <div class="tdp now"><div class="tdt">现在：市场在交易什么、为什么</div><div class="tdl">${E(d.headline)}</div>
 <dl class="tdm">${d.market.map(r=>`<dt>${E(r[0])}</dt><dd>${E(r[1])}</dd>`).join('')}</dl>
 <div class="tds"><span class="tdk">驱动</span><span class="vch">${d.driver.map(c=>`<span>${E(c)}</span>`).join('<i>→</i>')}</span></div>${d.driver_note?`<div class="mut" style="font-size:12.5px">${E(d.driver_note)}</div>`:''}
 <div class="tdq"><span class="tdk">核心问题</span><b>${E(d.question)}</b><div>${E(d.lean)}</div></div>
 <div class="tdsum">${E(d.sum)}</div></div>
 <div class="tdp next"><div class="tdt">接下来：看什么</div><div class="tdk" style="margin:0 0 2px">${E(d.watch_when)}</div><ul>${d.watch.map(w=>`<li><b>${E(w[0])}：</b>${E(w[1])}</li>`).join('')}</ul></div>
-${d.sources?`<div class="mut" style="font-size:12px">${src(d.sources)}</div>`:''}</div>`})():''}${s.core?(()=>{const c=s.core;return `<div class="core"><div class="vh"><b>${E(c.title)}</b></div><div class="chl">${E(c.headline)}</div>
+${d.sources?`<div class="mut" style="font-size:12px">${src(d.sources)}</div>`:''}</div>`})():''}</div><div class="band b2"><div class="bl">② 判断：AI“放缓”到底是什么</div>${s.core?(()=>{const c=s.core;return `<div class="core"><div class="vh"><b>${E(c.title)}</b></div><div class="chl">${E(c.headline)}</div>
 <div class="lay">${c.layers.map(l=>`<div class="ly ${E(l.tone)}"><div class="lyn">${E(l.name)}</div><div class="lys">${E(l.state)}</div><div class="lyt">${E(l.text)}</div>${l.note||l.url?`<div class="mut" style="font-size:11.5px">${l.note?E(l.note):''}${l.url?` <a href="${E(l.url)}" target="_blank" rel="noopener">来源</a>`:''}</div>`:''}</div>`).join('')}</div>
 <div class="stp"><div class="stph"><b>放缓走到哪一步</b><span>${E(c.now)}</span></div><ol>${c.steps.map((x,i)=>`<li class="${x[1]==='已发生'?'done':x[1]==='未发生'?'':'now'}"><span class="sn">${i+1}</span><span>${E(x[0])}</span><em>${E(x[1])}</em></li>`).join('')}</ol></div>
 <div class="scn">${c.scenarios.map(x=>`<div class="sx"><b>${E(x.name)}</b><div>${E(x.text)}</div></div>`).join('')}</div>
 <div class="jd"><b>思考：</b>${E(c.judgement)}${c.upside?`<div class="mut" style="margin-top:4px">${E(c.upside)}</div>`:''}</div>
 <div class="ind"><b>每周盯两个领先指标</b><ul>${c.indicators.map(i=>`<li><b>${E(i[0])}：</b>${E(i[1])}</li>`).join('')}</ul></div></div>`})():''}${!s.core&&t.view?`<div class="vw"><div class="vh"><b>现在怎么看</b></div><div class="vcols">${t.view.map(v=>`<div class="vc ${E(v.m)}"><div class="vl">${E(v.label)}</div><div class="vch">${v.chain.map(c=>`<span>${E(c)}</span>`).join('<i>→</i>')}</div><dl>${v.rows.map(r=>`<dt>${E(r[0])}</dt><dd>${E(r[1])}</dd>`).join('')}</dl></div>`).join('')}</div></div>`:s.core?'':t.lines?`<div class="ths">${t.lines.map(l=>`<div class="thl ${E(l.m)}"><span class="tlb">${E(l.label)}</span><span class="th">${E(l.text)}</span></div>`).join('')}</div>`:`<div class="th">${E(t.text)}</div>`}
-<div class="links"><button data-p="pred">预测与复盘：验证我们的思考</button></div></div>
-<div class="mac" id="mac"></div><div class="cal" id="cal"></div></div>
+<div class="links"><button data-p="pred">预测与复盘：验证我们的思考</button></div></div></div>
+<div class="band b3"><div class="bl">③ 背景：宏观和接下来的日程</div><div class="mac" id="mac"></div><div class="cal" id="cal"></div></div></div>
 <div class="mtab" id="mtab"><button data-v="feed" aria-pressed="true">重要信息</button><button data-v="ahk" aria-pressed="false">A股与港股</button><button data-v="sec" aria-pressed="false">全球AI产业链</button></div>
 <div class="main"><section class="feed" id="feed"></section><div class="rcol"><section id="ahk"></section><section id="secs"></section></div></div>
 <footer class="foot"><div class="fi"><div><b>① 内容来源</b>本页由作者确定研究框架、判断取舍并审核，借助AI检索、整理公开信息成文，属于个人研究与思考，不代表任何机构观点，可能存在疏漏或偏差。</div><div><b>② 时效说明</b>信息以页面更新时间为准。市场变化快，内容可能存在滞后。</div><div><b>③ 风险提示</b>本页内容不构成投资建议，据此操作，风险自担。市场有风险，投资需谨慎。</div></div><div class="me"><b>耿朝阳</b> · 钻研AI产业链，落地金融服务 · 欢迎交流 <span class="tel">13601356534</span></div></footer>`;
