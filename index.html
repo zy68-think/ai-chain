@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);line-height:1.7}
 .foot .fi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}.foot .fi b{display:block;color:var(--fg);margin-bottom:2px}
 @media(max-width:700px){.foot .fi{grid-template-columns:minmax(0,1fr)}}
-.foot .me{margin-top:10px;font-size:11px;opacity:.6}
+.foot .me{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--fg);line-height:1.7}.foot .me b{font-size:15px;margin-right:4px}.foot .me .tel{white-space:nowrap;font-weight:600}
 .cal .chd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .cal .chd b{font-size:14px}.cal .mn{display:flex;gap:4px;flex-wrap:wrap}
 .cal .mn button{font-size:12.5px;padding:1px 8px;border:1px solid var(--line);border-radius:3px}
@@ -179,7 +179,7 @@ ${t.view?`<div class="vw"><div class="vh"><b>现在怎么看</b></div><div class
 <div class="mac" id="mac"></div><div class="cal" id="cal"></div></div>
 <div class="mtab" id="mtab"><button data-v="feed" aria-pressed="true">重要信息</button><button data-v="ahk" aria-pressed="false">A股与港股</button><button data-v="sec" aria-pressed="false">全球AI产业链</button></div>
 <div class="main"><section class="feed" id="feed"></section><div class="rcol"><section id="ahk"></section><section id="secs"></section></div></div>
-<footer class="foot"><div class="fi"><div><b>① 内容来源</b>本页由作者确定研究框架、判断取舍并审核，借助AI检索、整理公开信息成文，属于个人研究与思考，不代表任何机构观点，可能存在疏漏或偏差。</div><div><b>② 时效说明</b>信息以页面更新时间为准。市场变化快，内容可能存在滞后。</div><div><b>③ 风险提示</b>本页内容不构成投资建议，据此操作，风险自担。市场有风险，投资需谨慎。</div></div><div class="me">耿朝阳 · 钻研AI产业链，落地金融服务 · 欢迎交流 13601356534</div></footer>`;
+<footer class="foot"><div class="fi"><div><b>① 内容来源</b>本页由作者确定研究框架、判断取舍并审核，借助AI检索、整理公开信息成文，属于个人研究与思考，不代表任何机构观点，可能存在疏漏或偏差。</div><div><b>② 时效说明</b>信息以页面更新时间为准。市场变化快，内容可能存在滞后。</div><div><b>③ 风险提示</b>本页内容不构成投资建议，据此操作，风险自担。市场有风险，投资需谨慎。</div></div><div class="me"><b>耿朝阳</b> · 钻研AI产业链，落地金融服务 · 欢迎交流 <span class="tel">13601356534</span></div></footer>`;
 // 宏观：放在日程上方；全球与美股、A股与港股并排
 (()=>{const m=s.macro;if(!m){$('mac').remove();return}
  const tile=i=>`<div class="mi"><div class="n">${E(i.name)}</div><div class="v">${E(i.value)}</div><div>${E(i.means)}</div><div class="d">${md(i.date)}${i.note?' · '+E(i.note):''}${i.url?` · <a href="${E(i.url)}" target="_blank" rel="noopener">来源</a>`:''}</div></div>`;
