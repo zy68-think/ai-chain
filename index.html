@@ -529,7 +529,7 @@ ${s.rotation?(()=>{const R=s.rotation;return `<div class="rot"><div class="stph"
 <div class="links"><button data-p="pred">预测与复盘：验证我们的思考</button></div></div></div>
 </div>
 <div class="mtab" id="mtab"><button data-v="feed" aria-pressed="true">重要信息</button><button data-v="ahk" aria-pressed="false">中国AI产业链</button><button data-v="sec" aria-pressed="false">海外AI产业链</button></div>
-<div class="band b3" id="cband"><div class="bl">⑤ AI产业链：中国和海外</div><div class="main"><section class="feed" id="feed"></section><div class="rcol"><section id="ahk"></section><section id="secs"></section></div></div></div>
+<div class="band b3 shut" id="cband"><div class="bl">⑤ AI产业链：中国和海外</div><div class="main"><section class="feed" id="feed"></section><div class="rcol"><section id="ahk"></section><section id="secs"></section></div></div></div>
 <footer class="foot"><div class="fi"><div><b>① 内容来源</b>本页由作者确定研究框架、判断取舍并审核，借助AI检索、整理公开信息成文，属于个人研究与思考，不代表任何机构观点，可能存在疏漏或偏差。</div><div><b>② 时效说明</b>信息以页面更新时间为准。市场变化快，内容可能存在滞后。</div><div><b>③ 风险提示</b>本页内容不构成投资建议，据此操作，风险自担。市场有风险，投资需谨慎。</div></div><div class="me"><b>耿朝阳</b> · 钻研AI产业链，落地金融服务 · 欢迎交流 <span class="tel">13601356534</span></div></footer>`;
 // 宏观：放在日程上方；全球与美股、A股与港股并排
 (()=>{const m=s.macro;if(!m||!$('mac')){if($('mac'))$('mac').remove();return}
@@ -748,7 +748,7 @@ document.querySelector('.top').addEventListener('click',e=>{const b=e.target.clo
 document.addEventListener('click',e=>{const u=e.target.closest('[data-upd]');if(!u)return;const c=document.getElementById(u.dataset.upd);if(!c)return;const sb=c.querySelector('.sb'),h=c.querySelector('.sh');if(sb&&sb.hidden){sb.hidden=false;h&&h.setAttribute('aria-expanded','true')}c.scrollIntoView({behavior:'smooth',block:'start'})});
 (()=>{const n1=(s.sectors||[]).filter(x=>x.upd).length,n2=((s.ahk||{}).groups||[]).filter(g=>g.upd).length;const add=(v,n)=>{const b=document.querySelector(`#mtab button[data-v="${v}"]`);if(b&&n)b.insertAdjacentHTML('beforeend',`<em class="mtn">${n}</em>`)};add('sec',n1);add('ahk',n2)})();
 (()=>{const bs=[...document.querySelectorAll('.band'),...['feed','ahk','secs'].map(i=>$(i)).filter(Boolean)];const set=(b,shut)=>{b.classList.toggle('shut',shut);const x=b.querySelector(':scope>.bl .bt')||b.querySelector(':scope>h2 .bt');if(x){x.textContent=shut?'展开 ▾':'收起 ▴';x.setAttribute('aria-expanded',!shut)}};
- bs.forEach(b=>{const bl=b.querySelector(':scope>.bl')||b.querySelector(':scope>h2');if(!bl)return;bl.classList.add('bl2');bl.insertAdjacentHTML('beforeend','<button class="bt" aria-expanded="true">收起 ▴</button>');bl.querySelector('.bt').addEventListener('click',e=>{e.stopPropagation();set(b,!b.classList.contains('shut'))})});
+ bs.forEach(b=>{const bl=b.querySelector(':scope>.bl')||b.querySelector(':scope>h2');if(!bl)return;bl.classList.add('bl2');bl.insertAdjacentHTML('beforeend','<button class="bt" aria-expanded="true">收起 ▴</button>');bl.querySelector('.bt').addEventListener('click',e=>{e.stopPropagation();set(b,!b.classList.contains('shut'))});set(b,b.classList.contains('shut'))});
  const all=$('ball');if(all)all.addEventListener('click',()=>{const shut=!bs.every(b=>b.classList.contains('shut'));bs.forEach(b=>set(b,shut));all.textContent=shut?'全部展开 ▾':'全部收起 ▴'})})();
 $('mtab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.body.dataset.v=b.dataset.v;document.querySelectorAll('#mtab button').forEach(x=>x.setAttribute('aria-pressed',x===b));scrollTo({top:$('mtab').offsetTop-4})});
 </script></body></html>
